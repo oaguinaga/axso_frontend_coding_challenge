@@ -1,110 +1,186 @@
-# Coding Challenge Requirements
+# Contract Onboarding - Vue 3 Challenge
 
-![Descripción](challenge.png)
+A modern Contract Onboarding page built with Vue 3, Composition API, and Vite. This project implements a responsive accordion-based interface for displaying contract details.
 
-## Overview
-Build a responsive “Contract Onboarding” page based on the provided reference image. Implement an accessible, reusable accordion component that toggles expand/collapse when clicking the red chevron/arrow. Render this accordion component two times on the page, each showing a contract summary block.
+## 🚀 Features
 
-You may use any frontend stack. Blazor is preferred
-## Requirements
+- **Vue 3 Composition API**: Modern reactive component architecture
+- **Reusable Accordion Component**: Accessible, keyboard-friendly, and animated
+- **Responsive Design**: Optimized for desktop, tablet, and mobile devices
+- **No UI Frameworks**: Pure HTML, CSS, and JavaScript implementation
+- **Accessibility**: Semantic HTML with proper ARIA attributes
+- **Smooth Animations**: CSS transitions for accordion expand/collapse
 
-- Header with logo and page title “Contract Onboarding”
-- Section title: “Contract Summary”
-- Reusable Accordion component:
-	- Props: Title, ChildContent (or equivalent)
-	- Toggle expand/collapse by clicking the red chevron button
-	- Used 2 times, each labeled “Overview”
-- Accordion content (when expanded) shows:
-	- Contract Type: “Existing Client – New Business”
-	- Commodity: “Power”
-	- Country: “France” + flag icon from /icons
-	- Signature Date: “26/04/2023”
-	- Period: “01/01/2023 – 31/12/2027”
+## 📋 Requirements
 
-## Responsiveness
-- Desktop (≥1200px): two-column grid of 2 accordions (2x1)
-- Tablet (~768–1199px): two columns if space allows; otherwise one column
-- Mobile (≤767px): single column; content stacks cleanly; no horizontal scroll
+- Node.js (v16 or higher recommended)
+- npm or yarn package manager
 
-## Visual cues
-- Light page background; white/very light accordion surface with subtle border
-- Chevron arrow in red; rotates to indicate expanded/collapsed
-- Labels slightly bolder than values; consistent spacing
+## 🛠️ Installation
 
-## Acceptance Criteria
-- Page shows header with logo + title and “Contract Summary”
-- 2 instances of the same Accordion component rendered
-- Truncate overflowing text (with ellipsis “…”) and provide the complete value in a tooltip on hover
-- Clicking the chevron expands/collapses; chevron indicates state change
-- Expanded content includes all five fields with correct values and flag icon
-- Desktop: 2-column grid; Mobile: 1-column; no layout breakage
+Clone the repository and install dependencies:
 
-## Specs
-![Descripción](challenge_specs.png)
-
-### Fonts
-- Header ("Contract Onboarding")
-```
-color: var(--text-highlight, #1F1F1F);
-
-/* Heading/Lucida Console/H3 */
-font-family: "Lucida Console";
-font-size: 36px;
-font-style: normal;
-font-weight: 300;
-line-height: 110%; /* 39.6px */
-letter-spacing: -0.36px;
-```
-- Section Title ("Contract summary")
-```
-color: var(--text-primary, #3D3D3D);
- 
-/* Title/M-bold */
-font-family: "Lucida Console";
-font-size: 20px;
-font-style: normal;
-font-weight: 700;
-line-height: 120%; /* 24px */
-letter-spacing: -0.2px;
-```
-- Section Title ("Overview")
-```
-color: var(--text-primary, #3D3D3D);
- 
-/* Title/S-bold */
-font-family: "Lucida Console";
-font-size: 16px;
-font-style: normal;
-font-weight: 700;
-line-height: 24px; /* 150% */
-```
-### Component
-- Style
-```
-background: var(--surface, #F8F8F8);
+```bash
+npm install
 ```
 
-- Font bold:
+## 🚀 Development
+
+Start the development server with hot module replacement:
+
+```bash
+npm run dev
 ```
-color: var(--text-primary, #3D3D3D);
- 
-/* Body/M-bold */
-font-family: "Open Sans";
-font-size: 14px;
-font-style: normal;
-font-weight: 700;
-line-height: 24px; /* 171.429% */
-letter-spacing: -0.14px;
+
+The application will be available at `http://localhost:5173` (default Vite port).
+
+## 🏗️ Build
+
+Create a production-ready build:
+
+```bash
+npm run build
 ```
-- Font regular:
+
+The optimized files will be generated in the `dist/` directory.
+
+## 👀 Preview Production Build
+
+Preview the production build locally:
+
+```bash
+npm run preview
 ```
-color: var(--text-primary, #3D3D3D);
- 
-/* Body/M-reg */
-font-family: "Open Sans";
-font-size: 14px;
-font-style: normal;
-font-weight: 400;
-line-height: 24px; /* 171.429% */
-letter-spacing: -0.14px;
+
+## 📁 Project Structure
+
 ```
+axso_etrm_frontend_coding_challenge/
+├── src/
+│   ├── assets/
+│   │   └── icons/
+│   │       ├── logo.png
+│   │       ├── flag-france.png
+│   │       └── chevron-red.png
+│   ├── components/
+│   │   └── Accordion.vue
+│   ├── App.vue
+│   ├── main.js
+│   └── style.css
+├── index.html
+├── vite.config.js
+├── package.json
+└── README.md
+```
+
+## 🎨 Design Specifications
+
+### Typography
+
+- **Page Title**: Lucida Console, 36px, font-weight 300
+- **Section Title**: Lucida Console, 20px, font-weight 700
+- **Accordion Title**: Lucida Console, 20px, font-weight 700
+- **Labels**: Open Sans, 14px, font-weight 700
+- **Values**: Open Sans, 14px, font-weight 400
+
+### Colors
+
+- Primary Text: `#1F1F1F`
+- Secondary Text: `#3D3D3D`
+- Surface: `#F8F8F8`
+- Border: `#E0E0E0`
+- Accent Red: `#D32F2F`
+
+### Responsive Breakpoints
+
+- **Desktop** (≥1200px): 2-column grid layout
+- **Tablet** (768px - 1199px): Adaptive 2-column or 1-column layout
+- **Mobile** (≤767px): Single column layout
+
+## 🎯 Component Architecture
+
+### Accordion Component
+
+**Props:**
+- `title` (String, required): The accordion header title
+
+**Slots:**
+- `default`: Content to display when accordion is expanded
+
+**Features:**
+- Click-to-toggle functionality
+- Rotating chevron icon (180° rotation on expand)
+- Smooth height transition animation
+- Accessible button with `aria-expanded` attribute
+- Keyboard navigation support
+
+## 🔍 Key Implementation Details
+
+### Text Overflow Handling
+
+All value fields implement text truncation with native tooltips:
+
+```css
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+```
+
+Full values are displayed via the `title=""` attribute.
+
+### Accordion Animation
+
+The accordion uses CSS transitions for smooth expand/collapse:
+
+```css
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out;
+}
+
+.accordion-content-expanded {
+  max-height: 500px;
+}
+```
+
+### Chevron Rotation
+
+The chevron icon rotates 180° when the accordion expands:
+
+```css
+.chevron-icon {
+  transition: transform 0.3s ease;
+  transform: rotate(0deg);
+}
+
+.chevron-icon.chevron-expanded {
+  transform: rotate(180deg);
+}
+```
+
+## 🌐 Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+
+## 📝 Tech Stack
+
+- **Vue 3**: Progressive JavaScript framework
+- **Vite**: Next-generation frontend build tool
+- **Composition API**: Modern Vue 3 reactive composition
+- **Pure CSS**: No preprocessing or UI frameworks
+
+## 📄 License
+
+This project is part of a coding challenge.
+
+## 🤝 Contributing
+
+This is a challenge project. No contributions are currently accepted.
+
+---
+
+Built with ❤️ using Vue 3 and Vite
