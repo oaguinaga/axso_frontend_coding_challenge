@@ -29,13 +29,16 @@ const contractsData = [
 </script>
 
 <template>
-  <nav class="navigation">
-    <img src="/src/assets/icons/logo.svg" alt="Company Logo" class="logo" />
-    <div class="header-divider" role="presentation" aria-hidden="true"></div>
-  </nav>
-  <header class="header">
-    <h1 class="page-title">Contract Onboarding</h1>
+  <header class="site-header">
+    <div class="logo-bar">
+      <img src="/src/assets/icons/logo.svg" alt="Company Logo" class="logo" />
+      <div class="header-divider" role="presentation" aria-hidden="true"></div>
+    </div>
+    <div class="page-header">
+      <h1 class="page-title">Contract Onboarding</h1>
+    </div>
   </header>
+  
   <div class="app-container">
     <main class="main-content">
       <h2 class="section-title">Contract Summary</h2>
@@ -50,12 +53,19 @@ const contractsData = [
 </template>
 
 <style scoped>
-.navigation {
+.site-header {
+  position: relative;
+}
+
+.logo-bar {
+  z-index: 100;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 24px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);}
+  padding: 16px 24px;
+  box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.1);
+  background-color: var(--color-white);
+}
 
 .logo {
   width: 60px;
@@ -63,12 +73,13 @@ const contractsData = [
   object-fit: contain;
 }
 
-.header {
+.page-header {
   display: flex;
   align-items: center;
   gap: 24px;
   padding: 24px;
-  background-color: var(--color-surface);
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .header-divider {
@@ -80,7 +91,7 @@ const contractsData = [
 
 .page-title {
   color: var(--color-text-highlight);
-  font-family: "Lucida Console", Monaco, monospace;
+  font-family: var(--font-family-mono);
   font-size: 36px;
   font-style: normal;
   font-weight: 300;
@@ -90,20 +101,22 @@ const contractsData = [
 }
 
 .app-container {
-  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
   min-height: 100vh;
-  padding: 24px;
 }
 
 .main-content {
-  max-width: 1400px;
   margin: 0 auto;
+  padding: 24px;
+  background-color: var(--color-white);
 }
 
 /* Section Title ("Contract summary") */
 .section-title {
   color: var(--color-text-primary);
-  font-family: "Lucida Console", Monaco, monospace;
+  font-family: var(--font-family-mono);
   font-size: 20px;
   font-style: normal;
   font-weight: 700;
@@ -135,8 +148,8 @@ const contractsData = [
 
 /* Mobile: 1 column */
 @media (max-width: 767px) {
-  .navigation {
-    padding: 16px;
+  .logo-bar {
+    padding: 12px 16px;
   }
 
   .logo {
@@ -144,17 +157,13 @@ const contractsData = [
     height: 48px;
   }
 
-  .header {
+  .page-header {
     gap: 16px;
     padding: 16px;
   }
 
   .page-title {
     font-size: 28px;
-  }
-
-  .app-container {
-    padding: 16px;
   }
 
   .section-title {

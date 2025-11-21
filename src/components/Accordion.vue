@@ -56,7 +56,7 @@ const toggle = () => {
 
 .accordion-title {
   color: var(--color-text-primary);
-  font-family: "Open Sans", Monaco, monospace;
+  font-family: var(--font-family-sans);
   font-size: 16px;
   font-style: normal;
   font-weight: 700;

@@ -52,18 +52,18 @@ defineProps({
 
 .detail-label {
   color: var(--color-text-primary);
-  font-family: "Open Sans", sans-serif;
+  font-family: var(--font-family-sans);
   font-size: 14px;
   font-weight: 700;
   line-height: 24px;
   letter-spacing: -0.14px;
-  flex-shrink: 0;
-  min-width: 120px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .detail-value {
   color: var(--color-text-primary);
-  font-family: "Open Sans", sans-serif;
+  font-family: var(--font-family-sans);
   font-size: 14px;
   font-weight: 400;
   line-height: 24px;
